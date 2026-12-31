@@ -1760,17 +1760,17 @@ function doPost(e) {
         saveMeta();
         showSyncMsg("Backing up to Google...");
         try {
-          const res = await fetch(url, {
+          await fetch(url, {
             method: "POST",
+            mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(state)
           });
-          if (!res.ok) throw new Error("HTTP " + res.status);
           meta.lastSynced = new Date().toLocaleString("en-MY");
           meta.dirty = false;
           saveMeta();
           updateSyncUI();
-          showSyncMsg("Backup successful! Saved to your Google Sheet.");
+          showSyncMsg("Backup sent! Check cell A1 in your Google Sheet to confirm.");
         } catch (err) {
           showSyncMsg("Backup failed: " + err.message + ". Make sure the Web App is deployed with 'Anyone' access.", true);
         }
